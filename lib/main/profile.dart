@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
 import '../login/login.dart';
-
-
+import 'editprofile.dart';
+import 'notification.dart';
+import 'reminderTimer.dart';
+import 'changepassword.dart ';
+import 'termsandconditions.dart';
+import 'contactus.dart';
+import 'apprating.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -24,18 +29,42 @@ class ProfilePage extends StatelessWidget {
                   Icons.person,
                   Colors.red,
                   'ข้อมูลส่วนตัว',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const EditProfilePage(),
+                      ),
+                    );
+                  },
                 ),
                 _buildListTile(
                   context,
                   Icons.notifications,
                   Colors.orange,
                   'การแจ้งเตือน',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const NotificationSettingsPage(),
+                      ),
+                    );
+                  },
                 ),
                 _buildListTile(
                   context,
                   Icons.alarm,
                   Colors.yellow[700]!,
                   'ตั้งเวลาเตือนบันทึก',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ReminderTimerPage(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -47,12 +76,28 @@ class ProfilePage extends StatelessWidget {
                   Icons.lock,
                   const Color(0xFFB71C1C),
                   'รหัสผ่านและการรักษาความปลอดภัย',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ChangePasswordPage(),
+                      ),
+                    );
+                  },
                 ),
                 _buildListTile(
                   context,
                   Icons.description,
                   Colors.yellow[600]!,
                   'เงื่อนไขในการใช้งาน',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const TermsAndConditionsPage(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -64,12 +109,28 @@ class ProfilePage extends StatelessWidget {
                   Icons.chat_bubble_outline,
                   Colors.orange,
                   'ติดต่อเรา',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ContactUsPage(),
+                      ),
+                    );
+                  },
                 ),
                 _buildListTile(
                   context,
                   Icons.star_border,
                   Colors.yellow[700]!,
                   'ให้คะแนนแอป',
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const AppRatingPage(),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),
@@ -186,21 +247,22 @@ class ProfilePage extends StatelessWidget {
   }
 
   Widget _buildListTile(
-    BuildContext context,
-    IconData icon,
-    Color color,
-    String title,
-  ) {
-    return ListTile(
-      leading: Icon(icon, color: color),
-      title: Text(title, style: const TextStyle(fontSize: 14)),
-      trailing: const Icon(Icons.chevron_right, color: Colors.grey),
-      onTap: () {
-        // จัดการเหตุการณ์เมื่อกดแต่ละเมนูที่นี่
-        debugPrint('Tapped on $title');
-      },
-    );
-  }
+  BuildContext context,
+  IconData icon,
+  Color color,
+  String title, {
+  VoidCallback? onTap, // เพิ่ม parameter แบบ optional ตรงนี้
+}) {
+  return ListTile(
+    leading: Icon(icon, color: color),
+    title: Text(title, style: const TextStyle(fontSize: 14)),
+    trailing: const Icon(Icons.chevron_right, color: Colors.grey),
+    onTap: onTap ?? () {
+      // ถ้าไม่ได้ส่ง onTap มา ให้ทำคำสั่ง default นี้แทน
+      debugPrint('Tapped on $title');
+    },
+  );
+}
 
   Widget _buildLogoutButton(BuildContext context) {
     return Container(
